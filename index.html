@@ -1,122 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="REHAN is a video editor and social media designer at REHANX STUDIO. Explore demo concepts for Reels, banners and thumbnails.">
-  <title>REHANX STUDIO | REHAN — Video Editor & Designer</title>
-  <style>
-    :root{--bg:#100d0c;--panel:#1b1513;--muted:#c2b2aa;--text:#fff8f4;--accent:#ff7a36;--accent2:#ffaaa0;--line:rgba(255,190,165,.14)}
-    *{box-sizing:border-box} html{scroll-behavior:smooth}
-    body{margin:0;background:radial-gradient(circle at 85% 0%,rgba(255,122,54,.13),transparent 32%),radial-gradient(circle at 8% 35%,rgba(255,170,160,.07),transparent 28%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.6}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:5;background:rgba(9,11,18,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-    nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-    .logo{font-weight:900;letter-spacing:.08em}.logo span{color:var(--accent)}
-    .navlinks{display:flex;gap:22px;color:var(--muted);font-size:14px}.navlinks a:hover{color:white} a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:999px;background:linear-gradient(100deg,#ff8a45,#ffb0a5);font-weight:800;color:#24110c;border:0}
-    .btn.outline{background:transparent;border:1px solid var(--line);color:var(--text)}
-    .hero{padding:88px 0 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-    .eyebrow{color:var(--accent);font-size:12px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
-    h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.05em;margin:16px 0}
-    h1 span{background:linear-gradient(90deg,#ff8a45,#ffb0a5);background-clip:text;color:transparent}
-    .lead{font-size:18px;color:var(--muted);max-width:590px}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-    .visual{min-height:360px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#46251b,#211714 62%,#6b3028);padding:22px;display:flex;align-items:end;position:relative;overflow:hidden}
-    .visual:before{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(255,255,255,.18);border-radius:50%;top:30px;right:-35px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025)}
-    .visual-card{position:relative;background:rgba(9,11,18,.78);border:1px solid var(--line);border-radius:18px;padding:20px;width:100%}
-    .visual-card strong{font-size:23px;display:block;letter-spacing:.04em}.visual-card small{color:var(--muted)}
-    section{padding:66px 0}.section-head{margin-bottom:28px}.section-head h2{font-size:clamp(28px,4vw,42px);margin:5px 0}.section-head p{color:var(--muted);margin:0}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .card{background:linear-gradient(155deg,rgba(255,255,255,.035),transparent 55%),var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 14px 36px rgba(0,0,0,.16)}
-    .card h3{margin:10px 0 6px}.card p{color:var(--muted);margin:0}
-    .icon{width:42px;height:42px;border-radius:13px;background:rgba(255,122,54,.14);display:grid;place-items:center;font-size:21px}
-    .work{min-height:210px;border-radius:16px;background:linear-gradient(135deg,rgba(255,122,54,.22),rgba(255,170,160,.13));border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:#fff0e9;position:relative;overflow:hidden}
-    .work small{display:block;color:var(--muted);margin-top:6px}
-    .mock{width:100%;max-width:250px;border-radius:14px;padding:18px;text-align:left;background:linear-gradient(145deg,#46251b,#211714);border:1px solid rgba(255,255,255,.16);box-shadow:0 16px 35px rgba(0,0,0,.25)}
-    .mock .mini{font-size:10px;letter-spacing:.16em;color:#ffaaa0;font-weight:900}
-    .mock strong{display:block;font-size:23px;line-height:1.05;margin:9px 0}
-    .mock em{font-style:normal;color:#ffb09f;font-size:11px}
-    .mock-banner{background:linear-gradient(120deg,#ff7a36,#9f3d35);border-radius:10px;padding:16px;margin-top:12px;font-weight:900}
-    .mock-thumb{background:linear-gradient(135deg,#ff7a36,#c94d50);border-radius:10px;padding:22px 12px;text-align:center;font-size:20px;font-weight:1000;margin-top:12px}
-    .demo-label{display:inline-block;font-size:10px;letter-spacing:.12em;font-weight:900;color:#24110c;background:#ffaaa0;border-radius:99px;padding:4px 8px;margin-bottom:8px}
-    .tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:#ffd2c6;font-size:12px;margin:4px 4px 0 0}
-    .about{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-    .skillbar{height:8px;background:#252a3a;border-radius:20px;overflow:hidden;margin:8px 0 18px}.skillbar span{display:block;height:100%;background:linear-gradient(90deg,#ff7a36,#ffaaa0);width:80%}
-    .contact{background:linear-gradient(130deg,rgba(255,122,54,.17),rgba(255,170,160,.12));border:1px solid var(--line);border-radius:26px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-    footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px} .btn{transition:transform .2s ease,filter .2s ease;box-shadow:0 8px 22px rgba(255,122,54,.14)} .btn:hover{transform:translateY(-2px);filter:brightness(1.06)} .card{transition:transform .22s ease,border-color .22s ease} .card:hover{transform:translateY(-4px);border-color:rgba(255,170,160,.3)}
-    .note{font-size:13px;color:#f2c8bc;background:rgba(255,122,54,.07);border:1px solid rgba(255,170,160,.2);padding:13px 15px;border-radius:14px;margin-top:18px}
-    @media(max-width:760px){.navlinks{display:none}.hero,.about{grid-template-columns:1fr}.hero{padding-top:60px}.visual{min-height:260px}.grid{grid-template-columns:1fr}.contact{display:block}.contact .btn{margin-top:18px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REHANX STUDIO | Reels, Shorts & Thumbnails by Rehan</title>
+<meta name="description" content="Rehan is a video editor and social media designer. Sample Reels, banners and thumbnails for creators and brands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1f8;--ink:#15172b;--muted:#5b5e78;--card:#fff;--line:#d9d6e6;--pink:#ff3d7f;--amber:#ffc93c;--navy:#15172b}
+@media (prefers-color-scheme:dark){:root{--bg:#10112a;--ink:#f1effa;--muted:#a3a6c4;--card:#1a1c3a;--line:#2c2f58}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:'Bricolage Grotesque','Arial Black',sans-serif;line-height:1.05}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;text-decoration:none;font-size:1.15rem}
+.logo b{color:var(--pink)}
+.btn{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:500}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.hero{padding:40px 0 20px}
+.hero h1{font-size:clamp(2.8rem,10vw,6.5rem);font-weight:800;letter-spacing:-.03em}
+.hero p{max-width:520px;margin:18px 0 26px;color:var(--muted);font-size:1.1rem}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.timeline{margin:44px 0 0;background:var(--navy);border-radius:16px;padding:16px;position:relative;overflow:hidden}
+.track{display:flex;gap:6px;margin-bottom:6px;height:30px}
+.track i{border-radius:6px;display:block}
+.t1 i:nth-child(1){flex:3;background:var(--pink)}.t1 i:nth-child(2){flex:2;background:#7c6cff}.t1 i:nth-child(3){flex:4;background:var(--pink)}.t1 i:nth-child(4){flex:2;background:var(--amber)}
+.t2 i:nth-child(1){flex:5;background:#2e3270}.t2 i:nth-child(2){flex:6;background:#3b4090}
+.t3 i{flex:1;background:#23265a;height:14px;align-self:center}
+.head{position:absolute;top:0;bottom:0;width:2px;background:var(--amber);left:0;animation:scrub 7s linear infinite}
+.head::before{content:"";position:absolute;top:0;left:-5px;border:6px solid transparent;border-top-color:var(--amber)}
+@keyframes scrub{to{left:100%}}
+section{padding:64px 0 8px}
+h2{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:32px;max-width:520px}
+.demos{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.demo h3{font-size:1.25rem;margin:14px 0 4px}
+.demo p{color:var(--muted);font-size:.95rem}
+.tag{display:inline-block;font-size:.8rem;background:var(--amber);color:#15172b;padding:2px 10px;border-radius:999px;margin-top:10px;font-weight:500}
+/* reel */
+.phone{aspect-ratio:9/16;max-height:440px;margin:0 auto;border-radius:22px;background:linear-gradient(160deg,#7c6cff,#ff3d7f 60%,#ffc93c);position:relative;overflow:hidden;display:grid;place-items:center;border:6px solid var(--navy)}
+.phone .ui{position:absolute;right:10px;bottom:70px;display:grid;gap:12px;font-size:1.2rem}
+.cap{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:2.1rem;color:#fff;text-align:center;text-shadow:0 3px 0 rgba(0,0,0,.35);padding:0 14px;position:relative;width:100%;height:2.4rem}
+.cap span{position:absolute;left:0;right:0;opacity:0;animation:w 4s infinite}
+.cap span:nth-child(1){animation-delay:0s}.cap span:nth-child(2){animation-delay:1s}.cap span:nth-child(3){animation-delay:2s}.cap span:nth-child(4){animation-delay:3s;color:var(--amber)}
+@keyframes w{0%{opacity:0;transform:scale(.7)}5%,22%{opacity:1;transform:scale(1)}27%,100%{opacity:0}}
+.bar{position:absolute;left:12px;right:12px;bottom:14px;height:4px;background:rgba(255,255,255,.35);border-radius:4px}
+.bar::after{content:"";position:absolute;inset:0;width:0;background:#fff;border-radius:4px;animation:fill 4s linear infinite}
+@keyframes fill{to{width:100%}}
+/* banner & thumb */
+.banner,.thumb{aspect-ratio:16/10;border-radius:12px;position:relative;overflow:hidden;color:#fff}
+.banner{background:var(--navy);display:flex;flex-direction:column;justify-content:center;padding:6%}
+.banner::before{content:"";position:absolute;right:-12%;top:-30%;width:60%;aspect-ratio:1;border-radius:50%;background:var(--pink)}
+.banner::after{content:"";position:absolute;right:12%;bottom:-25%;width:34%;aspect-ratio:1;border-radius:50%;background:var(--amber)}
+.banner small{font-weight:500;color:var(--amber);position:relative;z-index:1}
+.banner b{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.5rem,6vw,2.1rem);line-height:1;position:relative;z-index:1;margin:6px 0 12px;max-width:70%}
+.banner em{font-style:normal;background:#fff;color:var(--navy);align-self:flex-start;padding:5px 14px;border-radius:999px;font-size:.85rem;font-weight:500;position:relative;z-index:1}
+.thumb{background:linear-gradient(120deg,#ff3d7f,#7c6cff)}
+.thumb .face{position:absolute;right:7%;bottom:0;width:36%;aspect-ratio:1;background:var(--amber);border-radius:50% 50% 0 0;border:4px solid #fff}
+.thumb .face::before,.thumb .face::after{content:"";position:absolute;top:34%;width:14%;aspect-ratio:1;background:var(--navy);border-radius:50%}
+.thumb .face::before{left:26%}.thumb .face::after{right:26%}
+.thumb b{position:absolute;left:6%;top:12%;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(2rem,9vw,3rem);line-height:.95;color:#fff;-webkit-text-stroke:2px var(--navy);paint-order:stroke fill;text-shadow:4px 4px 0 var(--navy)}
+.thumb .arrow{position:absolute;left:8%;bottom:14%;font-size:2.4rem;color:var(--amber);text-shadow:3px 3px 0 var(--navy)}
+.note{margin-top:22px;color:var(--muted);font-size:.9rem}
+/* services */
+.svc{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.svc div{border-top:3px solid var(--pink);padding-top:12px}
+.svc h3{font-size:1.2rem;margin-bottom:4px}
+.svc p{color:var(--muted)}
+.contact{background:var(--navy);color:#fff;border-radius:22px;padding:40px 24px;margin:56px 0 28px;text-align:center}
+.contact h2{color:#fff}
+.contact p{color:#c9cbe6;margin-bottom:22px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding-bottom:28px}
+@media (prefers-reduced-motion:reduce){.head,.cap span,.bar::after{animation:none}.cap span:nth-child(1){opacity:1}.bar::after{width:40%}}
+</style>
 </head>
 <body>
-<header><div class="wrap"><nav>
-  <a class="logo" href="#home">REHANX<span>.</span>STUDIO</a>
-  <div class="navlinks"><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-  <a class="btn" href="#contact">Hire me</a>
-</nav></div></header>
-<main id="home" class="wrap">
-  <div class="hero">
-    <div>
-      <div class="eyebrow">REHANX STUDIO · Available for freelance projects</div>
-      <h1>EDIT. DESIGN.<br><span>CREATE.</span></h1>
-      <p class="lead">I’m REHAN, a video editor and social media designer. I create engaging Reels, Shorts, thumbnails and clean social media designs for creators and businesses.</p>
-      <div class="actions"><a class="btn" href="#work">Explore my work</a><a class="btn outline" href="#contact">Let's work together</a></div>
-      <div style="margin-top:24px"><span class="tag">Instagram Reels</span><span class="tag">YouTube Shorts</span><span class="tag">Thumbnails</span><span class="tag">Social Banners</span></div>
-    </div>
-    <div class="visual"><div class="visual-card"><small>YOUR CREATIVE PARTNER</small><strong>REHANX STUDIO</strong><small>EDIT. DESIGN. CREATE.</small></div></div>
-  </div>
+<div class="wrap">
+<nav><a class="logo" href="#">REHANX<b>.</b>STUDIO</a><a class="btn" href="#contact">Hire me</a></nav>
 
-  <section id="services">
-    <div class="section-head"><div class="eyebrow">What I do</div><h2>Services</h2><p>Creative support for creators, brands and growing businesses.</p></div>
-    <div class="grid">
-      <article class="card"><div class="icon">🎬</div><h3>Reels & Shorts Editing</h3><p>Fast-paced edits, clean cuts, captions, transitions and music syncing.</p></article>
-      <article class="card"><div class="icon">🎨</div><h3>Social Media Designs</h3><p>Promotional banners, Instagram posts and campaign creatives.</p></article>
-      <article class="card"><div class="icon">🖼️</div><h3>Thumbnails</h3><p>Eye-catching YouTube thumbnails and video cover designs.</p></article>
-    </div>
-    <div class="note">Remote freelance support for creators, personal brands, startups and small businesses in India and worldwide.</div>
-  </section>
+<header class="hero">
+<h1>Edit.<br>Design.<br>Create.</h1>
+<p>I’m Rehan. I edit Reels and Shorts, and design thumbnails and social banners for creators and small brands.</p>
+<div class="row"><a class="btn" href="#work">See sample work</a><a class="btn alt" href="#contact">Start a project</a></div>
+<div class="timeline" aria-hidden="true">
+<div class="track t1"><i></i><i></i><i></i><i></i></div>
+<div class="track t2"><i></i><i></i></div>
+<div class="track t3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="head"></div>
+</div>
+</header>
 
-  <section id="work">
-    <div class="section-head"><div class="eyebrow">Selected projects</div><h2>My Portfolio</h2><p>Explore three sample concepts showing my creative style.</p></div>
-    <div class="grid">
-      <div class="card"><div class="work"><div class="mock"><span class="demo-label">DEMO CONCEPT</span><div class="mini">REEL EDIT / 01</div><strong>MAKE YOUR<br>CONTENT MOVE.</strong><em>Hook • Captions • Clean cuts</em></div></div><h3>Short-form video editing</h3><p>A sample editing concept featuring a strong hook, captions and clean pacing. Video preview can be added when ready.</p></div>
-      <div class="card"><div class="work"><div class="mock"><span class="demo-label">DEMO CONCEPT</span><div class="mini">SOCIAL CREATIVE / 02</div><strong>YOUR BRAND.<br>YOUR MOMENT.</strong><div class="mock-banner">NEW DROP · PROMO</div></div></div><h3>Social media banner</h3><p>A sample promotional banner concept for launches, offers and brand announcements.</p></div>
-      <div class="card"><div class="work"><div class="mock"><span class="demo-label">DEMO CONCEPT</span><div class="mini">YOUTUBE THUMBNAIL / 03</div><div class="mock-thumb">WATCH<br>THIS NOW</div><em>Bold text • Clear focus</em></div></div><h3>YouTube thumbnail</h3><p>A sample YouTube thumbnail concept with bold typography and a clear focal point.</p></div>
-    </div>
-    <div class="note">These are self-created demo concepts for portfolio presentation, not paid client projects. I’ll replace or expand them with original finished work as it becomes available.</div>
-  </section>
+<section id="work">
+<h2>Sample work</h2>
+<p class="sub">Three samples that show how I edit and design. Client projects will be added as they’re finished.</p>
+<div class="demos">
+<article class="demo">
+<div class="phone" role="img" aria-label="Sample Reel with animated captions">
+<div class="cap"><span>STOP</span><span>SCROLLING</span><span>WATCH</span><span>THIS</span></div>
+<div class="ui" aria-hidden="true"><span>♥</span><span>💬</span><span>➤</span></div>
+<div class="bar"></div>
+</div>
+<h3>Reel with word-by-word captions</h3>
+<p>Strong hook, beat-synced cuts and clean captions.</p>
+<span class="tag">Sample</span>
+</article>
+<article class="demo">
+<div class="banner" role="img" aria-label="Sample promo banner">
+<small>New drop</small><b>Your brand. Your moment.</b><em>Shop now</em>
+</div>
+<h3>Promo banner</h3>
+<p>For launches, offers and festival campaigns.</p>
+<span class="tag">Sample</span>
+</article>
+<article class="demo">
+<div class="thumb" role="img" aria-label="Sample YouTube thumbnail">
+<b>WATCH<br>THIS!</b><span class="arrow">➜</span><div class="face"></div>
+</div>
+<h3>YouTube thumbnail</h3>
+<p>Big text, one clear focus, high contrast.</p>
+<span class="tag">Sample</span>
+</article>
+</div>
+<p class="note">These are self-made samples, not paid client projects.</p>
+</section>
 
-  <section id="process">
-    <div class="section-head"><div class="eyebrow">Simple & clear</div><h2>How we work</h2><p>A straightforward process from idea to final delivery.</p></div>
-    <div class="grid">
-      <article class="card"><div class="icon">01</div><h3>Share your brief</h3><p>Tell me about your content, audience, style and deadline.</p></article>
-      <article class="card"><div class="icon">02</div><h3>Edit & review</h3><p>I create the first version and you share your feedback.</p></article>
-      <article class="card"><div class="icon">03</div><h3>Final delivery</h3><p>Receive the approved creative in the agreed format.</p></article>
-    </div>
-  </section>
+<section id="services">
+<h2>What I do</h2>
+<div class="svc" style="margin-top:28px">
+<div><h3>Reels & Shorts editing</h3><p>Hooks, cuts, captions, transitions and music sync.</p></div>
+<div><h3>Social media designs</h3><p>Posts, banners and campaign creatives.</p></div>
+<div><h3>Thumbnails</h3><p>YouTube thumbnails and video covers that get clicks.</p></div>
+</div>
+</section>
 
-  <section id="about">
-    <div class="section-head"><div class="eyebrow">A little about me</div><h2>Creative work, made with care.</h2></div>
-    <div class="about">
-      <div class="card"><h3>About Me</h3><p>Hi, I’m REHAN — the creator behind REHANX STUDIO. I focus on short-form video editing and social media design for creators and businesses. I’m open to remote projects, one-time assignments and ongoing collaborations.</p></div>
-      <div class="card"><h3>Tools & Skills</h3><p>CapCut · Video editing · Reels · Shorts · Banner design · Thumbnail design</p><div class="skillbar"><span></span></div><small style="color:var(--muted)">Add any other tools you use and update this section to match your actual skills.</small></div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="section-head"><div class="eyebrow">Quick answers</div><h2>Before we start</h2></div>
-    <div class="grid">
-      <article class="card"><h3>Do you work remotely?</h3><p>Yes. Projects can be discussed and delivered online.</p></article>
-      <article class="card"><h3>Can I request custom work?</h3><p>Yes. Share your brief and reference style to discuss the project.</p></article>
-      <article class="card"><h3>How do we confirm a project?</h3><p>We agree on deliverables, timeline, revisions and payment before work begins.</p></article>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="contact"><div><div class="eyebrow">Have a project?</div><h2 style="font-size:34px;margin:8px 0">Let's create something great.</h2><p style="color:var(--muted);margin:0">Available for freelance work, one-time projects and monthly collaborations.</p><p style="color:var(--muted);font-size:14px">WhatsApp: +91 98902 88165</p></div><a class="btn" href="https://wa.me/919890288165" target="_blank" rel="noopener">Message on WhatsApp</a></div>
-  </section>
-</main>
-<footer><div class="wrap">© 2026 REHANX STUDIO. All rights reserved. <span style="float:right">Made for creative collaborations.</span></div></footer>
+<section id="contact" style="padding-top:0">
+<div class="contact">
+<h2>Have a project?</h2>
+<p>Share your brief, deadline and reference style. I’ll reply on WhatsApp.</p>
+<a class="btn" href="https://wa.me/919890288165">Message on WhatsApp</a>
+</div>
+</section>
+<footer>© 2026 REHANX STUDIO</footer>
+</div>
 </body>
 </html>
